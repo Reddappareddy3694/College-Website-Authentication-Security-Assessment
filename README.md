@@ -21,6 +21,15 @@ The work used Burp Suite Community Edition, including Proxy for request inspecti
 
 These are assessment observations, not proof that an account was compromised. HTTP status codes alone do not establish successful authentication.
 
+## Detailed Documentation
+
+- [Vulnerability assessment report](vulnerability-report.md)
+- [Assessment methodology](methodology.md)
+- [Preliminary risk assessment](risk-assessment.md)
+- [Remediation guide](remediation.md)
+- [References and standards](references.md)
+- [Responsible disclosure timeline](disclosure-timeline.md)
+
 ## Tools and Environment
 
 - Burp Suite Community Edition
@@ -85,4 +94,4 @@ This repository is for documenting security findings and defensive improvements.
 
 ## Conclusion
 
-The assessment identified a predictable DOB-based password format and insufficient visible throttling during repeated failed login attempts. The findings support improvements to password policy, rate limiting, monitoring, and multi-factor authentication.
+The assessment observed a login page advertising a DDMMYYYY password format and a lack of effective visible throttling during the tester's bounded repeated-failure test. The first observation does not prove every account uses its actual DOB as a password, and the second requires owner-side validation. The findings warrant review of password policy, server-side rate limiting, monitoring, and MFA.
