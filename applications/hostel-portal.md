@@ -64,7 +64,14 @@ No formal CVSS score or severity is assigned at this stage.
 
 ## 6. Evidence and Privacy
 
-The original screenshots are not included in this repository. They contain sensitive or identifying details that require final redaction and full-resolution verification before publication.
+Four PNG screenshots have been uploaded under `screenshots/`:
+
+- [Hostel login screenshot](../screenshots/hostel-01-login-redacted%20(1).png)
+- [Hostel Proxy screenshot](../screenshots/hostel-02-proxy-redacted%20(1).png)
+- [Hostel Intruder setup screenshot](../screenshots/hostel-03-intruder-setup-redacted%20(1).png)
+- [Hostel Intruder results screenshot](../screenshots/hostel-04-intruder-results-redacted%20(1).png)
+
+The files' presence has been confirmed, but their redactions have not been independently verified at full resolution. Treat them as pending privacy review; do not assume that a filename containing "redacted" guarantees that all sensitive details are concealed.
 
 Before adding any evidence, permanently redact:
 - Student identifiers and account names
