@@ -10,7 +10,7 @@ This repository documents a professor-authorized assessment of a college web app
 
 The work used Burp Suite Community Edition, including Proxy for request inspection and Intruder for controlled authentication testing.
 
-> **Publication note:** The target identity and live endpoint are intentionally omitted from this report. Add screenshots only after reviewing them for domain names, IP addresses, student identifiers, DOB payloads, credentials, cookies, tokens, and other identifying data. Publish the college's identity or live URL only if the written permission explicitly covers that disclosure.
+> **Publication note:** The college's identity, domain, and server address are redacted from the evidence images. The report describes the findings without publishing credentials, student data, DOB payloads, cookies, or tokens.
 
 ## Findings at a Glance
 
@@ -41,7 +41,23 @@ Testing should remain within the written authorization's scope, accounts, time w
 
 ## Evidence
 
-See [`screenshots/README.md`](screenshots/README.md) for the evidence checklist and recommended filenames. Screenshots are not included until they have been fully sanitized and approved for public identification/disclosure.
+The following sanitized screenshots are provided in the `screenshots/` folder. Domain names, server IP addresses, institution branding, DOB payload values, and request secrets have been covered with permanent black redactions.
+
+### 01. Burp Suite Proxy – Request Interception
+
+![Sanitized Proxy Interception](screenshots/01-proxy-interception.jpg)
+
+### 02. Burp Suite Intruder – Request Configuration
+
+![Sanitized Intruder Configuration](screenshots/02-intruder-configuration.jpg)
+
+### 03. Burp Suite Intruder – Results
+
+![Sanitized Intruder Results](screenshots/03-intruder-results.jpg)
+
+### 04. Login Page – Password Format
+
+![Sanitized Login Page](screenshots/04-login-page.jpg)
 
 ## Recommendations
 
