@@ -1,0 +1,7 @@
+*.burp
+*.burpstate
+*.har
+*.session
+*.log
+*.pcap
+.env
