@@ -15,7 +15,7 @@ This repository documents professor-authorized authentication-security assessmen
 | Application | Documentation | Current evidence status |
 |---|---|---|
 | Student portal | [Student portal vulnerability assessment](vulnerability-report.md) | Existing assessment documentation; screenshots are in `screenshots/` |
-| Hostel portal | [Hostel portal preliminary assessment](applications/hostel-portal.md) | Preliminary observations only; screenshots are not yet published |
+| Hostel portal | [Hostel portal preliminary assessment](applications/hostel-portal.md) | Preliminary observations only; screenshots are published |
 
 ## Findings at a Glance
 
@@ -61,12 +61,23 @@ Testing must remain within the written authorization's scope, accounts, time win
 
 ## Student Portal Evidence
 
-The existing student-portal screenshots are stored in `screenshots/`:
+**Privacy note:** Confirm that each screenshot contains no visible student identifiers, credentials, session cookies, CSRF/XSRF tokens, or other sensitive data before public sharing.
 
-- `screenshots/01-proxy-interception.jpg`
-- `screenshots/02-intruder-configuration.jpg`
-- `screenshots/03-intruder-results.jpg`
-- `screenshots/04-login-page.jpg`
+**1. Student login page**
+
+![Student portal login page](screenshots/04-login-page.jpg)
+
+**2. Burp Proxy interception**
+
+![Student portal Proxy interception](screenshots/01-proxy-interception.jpg)
+
+**3. Burp Intruder configuration**
+
+![Student portal Intruder configuration](screenshots/02-intruder-configuration.jpg)
+
+**4. Burp Intruder results**
+
+![Student portal Intruder results](screenshots/03-intruder-results.jpg)
 
 ## Hostel Portal Evidence
 
