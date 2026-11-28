@@ -6,24 +6,34 @@
 
 ## Overview
 
-This repository documents a professor-authorized assessment of a college web application's login functionality. The assessment examined the password format displayed by the login page and the application's handling of repeated failed login attempts.
+This repository documents professor-authorized authentication-security assessments of two college web applications: a student portal and a hostel portal. The work uses Burp Suite Community Edition, including Proxy for request inspection and Intruder for controlled testing within the reported authorization scope.
 
-The work used Burp Suite Community Edition, including Proxy for request inspection and Intruder for controlled authentication testing.
+> **Publication note:** Application identities and technical identifiers are withheld. Do not publish student identifiers, credentials, date-of-birth values, session cookies, CSRF/XSRF tokens, authorization headers, raw Burp exports, or reusable payload lists.
 
-> **Publication note:** The college's identity, domain, and server address are redacted from the evidence images. The report describes the findings without publishing credentials, student data, DOB payloads, cookies, or tokens.
+## Applications
+
+| Application | Documentation | Current evidence status |
+|---|---|---|
+| Student portal | [Student portal vulnerability assessment](vulnerability-report.md) | Existing assessment documentation; screenshots are in `screenshots/` |
+| Hostel portal | [Hostel portal preliminary assessment](applications/hostel-portal.md) | Preliminary observations only; screenshots are not yet published |
 
 ## Findings at a Glance
 
-| Finding | Observation | Security concern |
-|---|---|---|
-| Predictable password format | The login page displays `DDMMYYYY` as the password format | DOB-based secrets can be predictable or discoverable |
-| Insufficient login throttling | During the authorized test, repeated failed attempts did not appear to trigger an effective cooldown | Increased exposure to automated password guessing |
+### Student portal
 
-These are assessment observations, not proof that an account was compromised. HTTP status codes alone do not establish successful authentication.
+- The login page displayed a `DDMMYYYY` password format. This does not prove every account uses its actual date of birth as its password.
+- During the tester's reported controlled repeated-failure test, no effective visible cooldown was apparent. Owner-side validation is still appropriate.
+
+### Hostel portal
+
+- The supplied screenshots show a login workflow and an intercepted POST request containing username and password form parameters.
+- The tester configured a 17-request Intruder run. The results view shows differing HTTP response codes and response lengths.
+- These results do not, by themselves, prove successful authentication or missing rate limiting. See the [hostel portal assessment](applications/hostel-portal.md).
 
 ## Detailed Documentation
 
-- [Vulnerability assessment report](vulnerability-report.md)
+- [Student portal vulnerability assessment](vulnerability-report.md)
+- [Hostel portal preliminary assessment](applications/hostel-portal.md)
 - [Assessment methodology](methodology.md)
 - [Preliminary risk assessment](risk-assessment.md)
 - [Remediation guide](remediation.md)
@@ -40,58 +50,41 @@ These are assessment observations, not proof that an account was compromised. HT
 
 ## Methodology
 
-1. Reviewed the login page and recorded the password format displayed by the application.
-2. Intercepted and inspected the login request using Burp Suite Proxy.
-3. Used Burp Suite Intruder for authorized, controlled testing of repeated authentication attempts.
-4. Observed the application's HTTP responses and whether an effective cooldown or rate limit was apparent.
-5. Documented the findings and prepared defensive recommendations.
+1. Review each login page and record only security-relevant information displayed to users.
+2. Inspect authentication requests with Burp Suite Proxy while excluding secrets and personal information from retained evidence.
+3. Use Burp Suite Intruder only within the approved scope and request limits.
+4. Interpret response codes and lengths cautiously; neither alone proves authentication success or absence of server-side controls.
+5. Document evidence gaps and seek owner-side validation before assigning severity.
+6. Sanitize evidence and verify every exported image at full resolution before publication.
 
-Testing should remain within the written authorization's scope, accounts, time window, and request limits. Do not repeat testing against real student accounts or continue testing after the approved scope ends.
+Testing must remain within the written authorization's scope, accounts, time window, and request limits. Do not repeat testing against real student accounts or continue testing after the approved scope ends.
 
-## Evidence
+## Student Portal Evidence
 
-The four sanitized screenshots are committed in the `screenshots/` directory:
+The existing student-portal screenshots are stored in `screenshots/`:
 
-### 01. Burp Suite Proxy – Request Interception
+- `screenshots/01-proxy-interception.jpg`
+- `screenshots/02-intruder-configuration.jpg`
+- `screenshots/03-intruder-results.jpg`
+- `screenshots/04-login-page.jpg`
 
-![Sanitized Proxy Interception](screenshots/01-proxy-interception.jpg)
+## Hostel Portal Evidence
 
-### 02. Burp Suite Intruder – Request Configuration
-
-![Sanitized Intruder Configuration](screenshots/02-intruder-configuration.jpg)
-
-### 03. Burp Suite Intruder – Results
-
-![Sanitized Intruder Results](screenshots/03-intruder-results.jpg)
-
-### 04. Login Page – Password Format
-
-![Sanitized Login Page](screenshots/04-login-page.jpg)
-
-The evidence is intended to show the testing workflow while withholding student identifiers, DOB payload values, credentials, cookies, tokens, and other sensitive request data. The target domain, server IP, and institutional identifiers are also withheld from the published screenshots.
-
-## Recommendations
-
-- Stop using DOB or other personal information as a password.
-- Require unique passwords and store them using a modern password-hashing scheme.
-- Enforce server-side rate limiting across accounts and source signals.
-- Apply progressive delays and risk-based challenges after repeated failures.
-- Alert on suspicious authentication patterns.
-- Offer multi-factor authentication.
-- Avoid lockout designs that enable denial-of-service against a student's account.
+Hostel portal screenshots are intentionally not included yet. The supplied originals contain identifying and sensitive request information. Sanitized copies must pass a final full-resolution privacy review before being committed.
 
 ## Authorization and Responsible Disclosure
 
-The assessment was described as authorized by the concerned professor. Keep a copy of the written authorization and ensure it covers the exact testing methods and any public disclosure.
+The tester reports that the concerned professor approved both assessments. Retain the written authorization and confirm it covers each application's testing methods and public disclosure. Do not assume that permission to test automatically permits publication of institutional names, domains, screenshots, or technical identifiers.
 
-This repository is for documenting security findings and defensive improvements. It does not include credentials, student data, session material, or an attack script.
+This repository is for documenting security observations and defensive improvements. It must not contain credentials, student personal data, session material, raw request/response exports, or attack scripts.
 
 ## Limitations
 
-- The observed response codes and response lengths are not, by themselves, proof of a successful login.
-- The absence of a visible cooldown in the tested scenario does not establish the absence of every possible server-side control.
+- The student-portal password-format label does not prove every account uses its actual date of birth as its password.
+- The hostel-portal Intruder results do not establish successful authentication or missing rate limiting.
+- The absence of a visible cooldown in a bounded test does not establish the absence of every possible server-side control.
 - A formal severity rating requires validation of exploitability, scope, and business impact.
 
 ## Conclusion
 
-The assessment observed a login page advertising a DDMMYYYY password format and a lack of effective visible throttling during the tester's bounded repeated-failure test. The first observation does not prove every account uses its actual DOB as a password, and the second requires owner-side validation. The findings warrant review of password policy, server-side rate limiting, monitoring, and MFA.
+The repository now documents two separate authentication-assessment tracks. Findings are kept separate and evidence-based. Further owner-side validation and privacy review are required before treating preliminary observations as confirmed vulnerabilities or publishing additional screenshots.
