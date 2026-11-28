@@ -70,14 +70,25 @@ The existing student-portal screenshots are stored in `screenshots/`:
 
 ## Hostel Portal Evidence
 
-Four PNG files have now been uploaded under `screenshots/`:
+### Hostel Portal Screenshots
 
-- [Hostel login screenshot](screenshots/hostel-01-login-redacted%20(1).png)
-- [Hostel Proxy screenshot](screenshots/hostel-02-proxy-redacted%20(1).png)
-- [Hostel Intruder setup screenshot](screenshots/hostel-03-intruder-setup-redacted%20(1).png)
-- [Hostel Intruder results screenshot](screenshots/hostel-04-intruder-results-redacted%20(1).png)
+**Privacy note:** These images are displayed as supplied. Their redactions still require a full-resolution privacy review before the repository is considered ready for unrestricted public sharing.
 
-**Publication status:** The files are present in the repository, but their redactions have not yet been independently verified at full resolution. Do not treat the filenames as proof that all sensitive information has been removed. Keep the images unembedded in the public README until the final privacy review is complete.
+**1. Hostel login page**
+
+![Hostel login page](screenshots/hostel-01-login-redacted%20(1).png)
+
+**2. Burp Proxy interception**
+
+![Hostel Proxy interception](screenshots/hostel-02-proxy-redacted%20(1).png)
+
+**3. Burp Intruder configuration**
+
+![Hostel Intruder configuration](screenshots/hostel-03-intruder-setup-redacted%20(1).png)
+
+**4. Burp Intruder results**
+
+![Hostel Intruder results](screenshots/hostel-04-intruder-results-redacted%20(1).png)
 
 ## Authorization and Responsible Disclosure
 
