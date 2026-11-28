@@ -25,6 +25,12 @@
 
 Offer MFA, especially for accounts that expose academic, personal, or administrative information.
 
-## 5. Verify the Fix Safely
+## 5. Password Policy and Account Recovery
+
+- Prefer unique, user-selected passwords or securely generated initial credentials that users must replace.
+- Do not use DOB, registration numbers, or other readily discoverable personal data as authentication secrets.
+- Provide a secure account recovery process with appropriate identity verification and abuse controls.
+
+## 6. Verify the Fix Safely
 
 After changes are deployed, have an authorized tester validate the controls using designated test accounts and an agreed request limit. Confirm that throttling is enforced server-side and that legitimate users can still recover access.
