@@ -41,24 +41,16 @@ Testing should remain within the written authorization's scope, accounts, time w
 
 ## Evidence
 
-The following sanitized screenshots are provided in the `screenshots/` folder. Domain names, server IP addresses, institution branding, DOB payload values, and request secrets have been covered with permanent black redactions.
+Four sanitized screenshots have been prepared in the project archive. They are not yet committed to this repository because the available GitHub connection supports text-file changes but not binary image uploads.
 
-### 01. Burp Suite Proxy – Request Interception
+Planned evidence files:
 
-![Sanitized Proxy Interception](screenshots/01-proxy-interception.jpg)
+1. `screenshots/01-proxy-interception.jpg` – Burp Suite Proxy request interception.
+2. `screenshots/02-intruder-configuration.jpg` – Burp Suite Intruder request configuration.
+3. `screenshots/03-intruder-results.jpg` – Intruder results with DOB payload values hidden.
+4. `screenshots/04-login-page.jpg` – Login page with the identifying browser-tab title, college branding, and URL hidden; the DDMMYYYY password-format label remains visible.
 
-### 02. Burp Suite Intruder – Request Configuration
-
-![Sanitized Intruder Configuration](screenshots/02-intruder-configuration.jpg)
-
-### 03. Burp Suite Intruder – Results
-
-![Sanitized Intruder Results](screenshots/03-intruder-results.jpg)
-
-### 04. Login Page – Password Format
-
-![Sanitized Login Page](screenshots/04-login-page.jpg)
-
+The screenshots use flattened black redactions over the college domain, server IP, institution identifiers, DOB payloads, and sensitive request data. Upload the four image files from the supplied project archive to the `screenshots/` directory to make them appear here.
 ## Recommendations
 
 - Stop using DOB or other personal information as a password.
