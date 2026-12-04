@@ -83,7 +83,7 @@ Testing must remain within the written authorization's scope, accounts, time win
 
 ### Hostel Portal Screenshots
 
-**Privacy note:** These images are displayed as supplied. Their redactions still require a full-resolution privacy review before the repository is considered ready for unrestricted public sharing.
+**Privacy note:** The four hostel images have been visually reviewed. The hostname remains visible in the Burp window title and Intruder heading by choice. Confirm that written authorization and public-disclosure approval permit this identifying detail before unrestricted public sharing. Do not publish credentials, student identifiers, cookies, tokens, or other sensitive request data.
 
 **1. Hostel login page**
 
