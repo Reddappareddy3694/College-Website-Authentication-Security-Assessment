@@ -64,21 +64,23 @@ No formal CVSS score or severity is assigned at this stage.
 
 ## 6. Evidence and Privacy
 
-Four PNG screenshots have been uploaded under `screenshots/`:
+Four hostel screenshots are published under `screenshots/`:
 
-- [Hostel login screenshot](../screenshots/hostel-01-login-redacted%20(1).png)
-- [Hostel Proxy screenshot](../screenshots/hostel-02-proxy-redacted%20(1).png)
-- [Hostel Intruder setup screenshot](../screenshots/hostel-03-intruder-setup-redacted%20(1).png)
-- [Hostel Intruder results screenshot](../screenshots/hostel-04-intruder-results-redacted%20(1).png)
+- [Hostel login screenshot](../screenshots/hostel-03-login-page-redacted.png)
+- [Hostel Proxy interception](../screenshots/hostel-04-proxy-interception-redacted444444.png)
+- [Hostel Intruder configuration](../screenshots/hostel-02-intruder-configuration-redacted22222.png)
+- [Hostel Intruder results](../screenshots/hostel-01-intruder-results-redacted11111.png)
 
-The files' presence has been confirmed, but their redactions have not been independently verified at full resolution. Treat them as pending privacy review; do not assume that a filename containing "redacted" guarantees that all sensitive details are concealed.
+The current images were visually reviewed. The hostname remains visible in the Burp window title and Intruder heading by the repository maintainer's choice. Keep that identifying detail only if the written authorization and disclosure approval permit it.
 
-Before adding any evidence, permanently redact:
+Before publishing or replacing evidence, permanently redact:
 - Student identifiers and account names
 - Passwords and date-like test values
 - Session cookies and authentication tokens
 - CSRF/XSRF values and authorization headers
-- Domain names, IP addresses, institutional branding, and other identifying details unless explicitly approved for public disclosure
+- Any other personal or sensitive request data
+
+Do not assume that a filename containing "redacted" guarantees that every sensitive detail is concealed. Do not commit Burp project files, raw request/response exports, payload lists, or session data.
 
 Do not commit Burp project files, raw request/response exports, payload lists, or session data.
 
