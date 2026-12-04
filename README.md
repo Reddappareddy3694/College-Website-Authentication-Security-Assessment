@@ -6,9 +6,9 @@
 
 ## Overview
 
-This repository documents professor-authorized authentication-security assessments of two college web applications: a student portal and a hostel portal. The work uses Burp Suite Community Edition, including Proxy for request inspection and Intruder for controlled testing within the reported authorization scope.
+This repository documents authentication-security assessments of two college web applications: a student portal and a hostel portal. The tester reports that a professor approved the assessments; the written authorization and its disclosure permissions are not independently verified here. The work uses Burp Suite Community Edition, including Proxy for request inspection and Intruder for controlled testing within the reported scope.
 
-> **Publication note:** Application identities and technical identifiers are withheld. Do not publish student identifiers, credentials, date-of-birth values, session cookies, CSRF/XSRF tokens, authorization headers, raw Burp exports, or reusable payload lists.
+> **Publication note:** Identifying details are generally withheld in the written reports. The hostel hostname remains visible in the Burp window title and Intruder heading in the published evidence, as retained by the maintainer. Publish that identifier only if written authorization explicitly permits public disclosure. Do not publish student identifiers, credentials, date-of-birth values, session cookies, CSRF/XSRF tokens, authorization headers, raw Burp exports, or reusable payload lists.
 
 ## Applications
 
