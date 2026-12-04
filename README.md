@@ -1,20 +1,20 @@
 # College Website – Authentication Security Assessment
 
-![Authorized Assessment](https://img.shields.io/badge/Assessment-Authorized-success)
+![Assessment Documentation](https://img.shields.io/badge/Assessment-Documentation-blue)
 ![Tool](https://img.shields.io/badge/Tool-Burp%20Suite-orange)
 ![Focus](https://img.shields.io/badge/Focus-Authentication%20Security-blue)
 
 ## Overview
 
-This repository documents authentication-security assessments of two college web applications: a student portal and a hostel portal. The tester reports that a professor approved the assessments; the written authorization and its disclosure permissions are not independently verified here. The work uses Burp Suite Community Edition, including Proxy for request inspection and Intruder for controlled testing within the reported scope.
+This repository documents authentication-security assessments of two college web applications: a student portal and a hostel portal. The tester reports that a professor approved the assessments; the written authorization, scope, and disclosure permissions are not independently verified here. The work uses Burp Suite Community Edition, including Proxy for request inspection and Intruder for controlled testing within the reported scope.
 
-> **Publication note:** Identifying details are generally withheld in the written reports. The hostel hostname remains visible in the Burp window title and Intruder heading in the published evidence, as retained by the maintainer. Publish that identifier only if written authorization explicitly permits public disclosure. Do not publish student identifiers, credentials, date-of-birth values, session cookies, CSRF/XSRF tokens, authorization headers, raw Burp exports, or reusable payload lists.
+> **Publication note:** Identifying details are generally withheld in the written reports. The hostel hostname remains visible in Burp window/title or target context, and the hostel login screenshot displays application branding. The Intruder-configuration screenshot also contains date-like payload entries whose origin and synthetic nature have not been independently verified. These details should remain public only if written authorization and public-disclosure approval permit them and the payload values are confirmed to be synthetic. Do not publish student identifiers, credentials, personal date-of-birth values, session cookies, CSRF/XSRF tokens, authorization headers, raw Burp exports, or reusable payload lists.
 
 ## Applications
 
 | Application | Documentation | Current evidence status |
 |---|---|---|
-| Student portal | [Student portal vulnerability assessment](vulnerability-report.md) | Existing assessment documentation; screenshots are in `screenshots/` |
+| Student portal | [Student portal vulnerability assessment](vulnerability-report.md) | Preliminary observations; screenshots are in `screenshots/` |
 | Hostel portal | [Hostel portal preliminary assessment](applications/hostel-portal.md) | Preliminary observations only; screenshots are published |
 
 ## Findings at a Glance
@@ -83,7 +83,7 @@ Testing must remain within the written authorization's scope, accounts, time win
 
 ### Hostel Portal Screenshots
 
-**Privacy note:** The four hostel images have been visually reviewed. The hostname remains visible in the Burp window title and Intruder heading by choice. Confirm that written authorization and public-disclosure approval permit this identifying detail before unrestricted public sharing. Do not publish credentials, student identifiers, cookies, tokens, or other sensitive request data.
+**Privacy note:** The four hostel images have been visually reviewed. The hostname remains visible in Burp window/title or target context, and the login screenshot displays application branding. The Intruder-configuration screenshot also contains date-like payload entries whose origin and synthetic nature have not been independently verified. Keep these details public only if written authorization and public-disclosure approval permit them; confirm the payload entries are synthetic or redact them before unrestricted publication.
 
 **1. Hostel login page**
 
@@ -113,7 +113,8 @@ This repository is for documenting security observations and defensive improveme
 - The hostel-portal Intruder results do not establish successful authentication or missing rate limiting.
 - The absence of a visible cooldown in a bounded test does not establish the absence of every possible server-side control.
 - A formal severity rating requires validation of exploitability, scope, and business impact.
+- The public hostel screenshots retain identifying details and date-like payload entries; their authorization and synthetic nature must be confirmed before unrestricted publication.
 
 ## Conclusion
 
-The repository now documents two separate authentication-assessment tracks. Findings are kept separate and evidence-based. Further owner-side validation and privacy review are required before treating preliminary observations as confirmed vulnerabilities or publishing additional screenshots.
+The repository documents two separate preliminary authentication-assessment tracks. Findings are kept evidence-based and are not presented as confirmed vulnerabilities. Further owner-side validation and privacy/disclosure approval are required before making stronger claims or treating all published screenshots as safe for unrestricted public sharing.
