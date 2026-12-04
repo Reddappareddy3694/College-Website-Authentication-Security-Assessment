@@ -87,19 +87,19 @@ Testing must remain within the written authorization's scope, accounts, time win
 
 **1. Hostel login page**
 
-![Hostel login page](screenshots/hostel-01-login-redacted%20(1).png)
+![Hostel login page](screenshots/hostel-03-login-page-redacted.png)
 
 **2. Burp Proxy interception**
 
-![Hostel Proxy interception](screenshots/hostel-02-proxy-redacted%20(1).png)
+![Hostel Proxy interception](screenshots/hostel-04-proxy-interception-redacted444444.png)
 
 **3. Burp Intruder configuration**
 
-![Hostel Intruder configuration](screenshots/hostel-03-intruder-setup-redacted%20(1).png)
+![Hostel Intruder configuration](screenshots/hostel-02-intruder-configuration-redacted22222.png)
 
 **4. Burp Intruder results**
 
-![Hostel Intruder results](screenshots/hostel-04-intruder-results-redacted%20(1).png)
+![Hostel Intruder results](screenshots/hostel-01-intruder-results-redacted11111.png)
 
 ## Authorization and Responsible Disclosure
 
